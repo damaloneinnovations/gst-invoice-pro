@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GST Invoice Pro — Order Now</title>
+    <meta
+      name="description"
+      content="Professional GST Invoice software for Indian businesses. One-time payment. Lifetime access."
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #071428;
+        color: #fff;
+        min-height: 100vh;
+      }
+
+      /* HERO */
+      .hero {
+        background: #0d1f38;
+        padding: 36px 24px 28px;
+        text-align: center;
+        border-bottom: 3px solid #1d9e75;
+      }
+      .logo-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: #0f6e56;
+        border-radius: 12px;
+        padding: 9px 20px;
+        margin-bottom: 18px;
+      }
+      .logo-badge span {
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: 1px;
+      }
+      .hero h1 {
+        font-size: 32px;
+        font-weight: 900;
+        color: #fff;
+        letter-spacing: -0.5px;
+        margin-bottom: 8px;
+      }
+      .hero h1 em {
+        color: #1d9e75;
+        font-style: normal;
+      }
+      .hero p {
+        font-size: 13px;
+        color: #9fe1cb;
+        margin-bottom: 16px;
+      }
+      .trust-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .trust-item {
+        font-size: 11px;
+        color: #5dcaa5;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .trust-item::before {
+        content: "✓";
+        color: #1d9e75;
+        font-weight: 700;
+      }
+
+      /* PLANS */
+      .section-title {
+        text-align: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: #5dcaa5;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 28px 0 16px;
+      }
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+        padding: 0 20px 24px;
+        max-width: 680px;
+        margin: 0 auto;
+      }
+      .plan {
+        background: #0d1f38;
+        border: 1.5px solid #1a3a28;
+        border-radius: 14px;
+        padding: 22px 18px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+        user-select: none;
+      }
+      .plan:hover {
+        border-color: #1d9e75;
+        transform: translateY(-3px);
+      }
+      .plan.selected {
+        border: 2px solid #1d9e75;
+        background: #0d2e22;
+        transform: translateY(-3px);
+      }
+      .plan.popular {
+        border-color: #1d9e75;
+      }
+      .popular-badge {
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #1d9e75;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 4px 14px;
+        border-radius: 20px;
+        white-space: nowrap;
+        letter-spacing: 0.5px;
+      }
+      .plan-icon {
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+      .plan-name {
+        font-size: 12px;
+        font-weight: 700;
+        color: #9fe1cb;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 8px;
+      }
+      .plan-price {
+        font-size: 28px;
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 2px;
+        line-height: 1;
+      }
+      .plan-price sub {
+        font-size: 13px;
+        color: #5dcaa5;
+        font-weight: 400;
+        vertical-align: baseline;
+      }
+      .plan-period {
+        font-size: 11px;
+        color: #5f8070;
+        margin-bottom: 12px;
+      }
+      .plan-features {
+        list-style: none;
+        text-align: left;
+        font-size: 11px;
+        color: #9fe1cb;
+        line-height: 2.1;
+      }
+      .plan-features li::before {
+        content: "✓ ";
+        color: #1d9e75;
+        font-weight: 700;
+      }
+      .check-mark {
+        display: none;
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 22px;
+        height: 22px;
+        background: #1d9e75;
+        border-radius: 50%;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        color: #fff;
+        font-weight: 700;
+      }
+      .plan.selected .check-mark {
+        display: flex;
+      }
+
+      /* FORM */
+      .form-wrap {
+        max-width: 520px;
+        margin: 0 auto;
+        padding: 0 20px 40px;
+      }
+      .form-card {
+        background: #0d1f38;
+        border: 1px solid #1a3a28;
+        border-radius: 16px;
+        padding: 26px;
+      }
+      .form-heading {
+        font-size: 15px;
+        font-weight: 700;
+        color: #9fe1cb;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border-bottom: 1px solid #1a3a28;
+        padding-bottom: 14px;
+      }
+      .wa-number-box {
+        background: #071428;
+        border: 1px dashed #1a3a28;
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-bottom: 18px;
+      }
+      .wa-number-box label {
+        font-size: 10px;
+        color: #5dcaa5;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 600;
+      }
+      .wa-number-box input {
+        width: 100%;
+        background: transparent;
+        border: none;
+        color: #1d9e75;
+        font-size: 15px;
+        font-weight: 700;
+        font-family: "Courier New", monospace;
+        outline: none;
+      }
+      .ig {
+        margin-bottom: 14px;
+      }
+      .ig label {
+        display: block;
+        font-size: 11px;
+        color: #5dcaa5;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 5px;
+      }
+      .ig input,
+      .ig select,
+      .ig textarea {
+        width: 100%;
+        padding: 11px 14px;
+        background: #071428;
+        border: 1px solid #1a3a28;
+        border-radius: 8px;
+        color: #fff;
+        font-size: 13px;
+        font-family: inherit;
+        outline: none;
+        transition: border-color 0.15s;
+      }
+      .ig input:focus,
+      .ig select:focus,
+      .ig textarea:focus {
+        border-color: #1d9e75;
+      }
+      .ig input::placeholder,
+      .ig textarea::placeholder {
+        color: #2a3a30;
+      }
+      .ig select option {
+        background: #0d1f38;
+        color: #fff;
+      }
+      .ig textarea {
+        resize: vertical;
+        min-height: 60px;
+      }
+      .selected-plan-pill {
+        background: #0d2e22;
+        border: 1px solid #1d9e75;
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin-bottom: 16px;
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .selected-plan-pill.show {
+        display: flex;
+      }
+      .selected-plan-pill span:first-child {
+        font-size: 12px;
+        color: #9fe1cb;
+      }
+      .selected-plan-pill span:last-child {
+        font-size: 13px;
+        font-weight: 700;
+        color: #1d9e75;
+      }
+      .divider {
+        height: 1px;
+        background: #1a3a28;
+        margin: 18px 0;
+      }
+      .wa-btn {
+        width: 100%;
+        padding: 15px;
+        background: #25d366;
+        border: none;
+        border-radius: 10px;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: inherit;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: background 0.15s;
+        letter-spacing: 0.02em;
+      }
+      .wa-btn:hover {
+        background: #1ebe5d;
+      }
+      .wa-btn:disabled {
+        background: #1a3a28;
+        color: #3a5a40;
+        cursor: not-allowed;
+      }
+      .wa-btn svg {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+      }
+      .note {
+        font-size: 11px;
+        color: #3a5a40;
+        text-align: center;
+        margin-top: 10px;
+        line-height: 1.7;
+      }
+      .required {
+        color: #e24b4a;
+        margin-left: 2px;
+      }
+
+      /* PREVIEW MODAL */
+      .preview-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.75);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+        padding: 20px;
+      }
+      .preview-overlay.open {
+        display: flex;
+      }
+      .preview-box {
+        background: #0d1f38;
+        border: 1px solid #1d9e75;
+        border-radius: 14px;
+        padding: 24px;
+        max-width: 400px;
+        width: 100%;
+      }
+      .preview-box h3 {
+        font-size: 13px;
+        color: #9fe1cb;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .preview-msg {
+        background: #071428;
+        border-radius: 8px;
+        padding: 14px;
+        font-size: 12px;
+        color: #9fe1cb;
+        line-height: 1.9;
+        white-space: pre-wrap;
+        font-family: "Courier New", monospace;
+        border-left: 3px solid #25d366;
+        margin-bottom: 14px;
+      }
+      .preview-actions {
+        display: flex;
+        gap: 10px;
+      }
+      .preview-actions button {
+        flex: 1;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+        border: none;
+      }
+      .btn-send {
+        background: #25d366;
+        color: #fff;
+      }
+      .btn-send:hover {
+        background: #1ebe5d;
+      }
+      .btn-cancel {
+        background: #1a3a28;
+        color: #9fe1cb;
+      }
+      .btn-cancel:hover {
+        background: #223a28;
+      }
+
+      /* FOOTER */
+      footer {
+        text-align: center;
+        padding: 20px;
+        font-size: 11px;
+        color: #2a3a30;
+        border-top: 1px solid #1a3a28;
+      }
+      footer a {
+        color: #1d9e75;
+        text-decoration: none;
+      }
+
+      @media (max-width: 480px) {
+        .hero h1 {
+          font-size: 24px;
+        }
+        .plans {
+          grid-template-columns: 1fr;
+        }
+        .trust-bar {
+          gap: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HERO -->
+    <div class="hero">
+      <div class="logo-badge">
+        <span>&#9993; GST Invoice Pro</span>
+      </div>
+      <h1>Professional Invoicing<br />for <em>Indian Businesses</em></h1>
+      <p>Create GST invoices in seconds · Works offline · One-time payment</p>
+      <div class="trust-bar">
+        <div class="trust-item">Hardware locked license</div>
+        <div class="trust-item">Works 100% offline</div>
+        <div class="trust-item">Instant key delivery</div>
+        <div class="trust-item">WhatsApp support</div>
+      </div>
+    </div>
+
+    <!-- PLANS -->
+    <div class="section-title">Choose Your Plan</div>
+    <div class="plans">
+      <div
+        class="plan"
+        onclick="
+          selectPlan(this, 'Trial — 30 Days', 'FREE', '30-day free trial')
+        "
+        data-plan="Trial — 30 Days"
+        data-price="FREE"
+      >
+        <div class="check-mark">✓</div>
+        <div class="plan-icon">&#128198;</div>
+        <div class="plan-name">Trial</div>
+        <div class="plan-price">FREE</div>
+        <div class="plan-period">30 days access</div>
+        <ul class="plan-features">
+          <li>All features included</li>
+          <li>1 machine only</li>
+          <li>No credit card needed</li>
+        </ul>
+      </div>
+
+      <div
+        class="plan popular"
+        onclick="
+          selectPlan(
+            this,
+            'Lifetime License',
+            '₹999 one-time',
+            'Best value — lifetime access',
+          )
+        "
+        data-plan="Lifetime License"
+        data-price="₹999 one-time"
+      >
+        <div class="popular-badge">&#11088; Most Popular</div>
+        <div class="check-mark">✓</div>
+        <div class="plan-icon">&#9889;</div>
+        <div class="plan-name">Lifetime</div>
+        <div class="plan-price"><sub>₹</sub>999</div>
+        <div class="plan-period">one-time payment</div>
+        <ul class="plan-features">
+          <li>Lifetime access</li>
+          <li>All features included</li>
+          <li>1 machine only</li>
+          <li>Free updates forever</li>
+        </ul>
+      </div>
+
+      <div
+        class="plan"
+        onclick="
+          selectPlan(this, 'Annual License', '₹499 per year', 'Annual renewal')
+        "
+        data-plan="Annual License"
+        data-price="₹499 per year"
+      >
+        <div class="check-mark">✓</div>
+        <div class="plan-icon">&#128197;</div>
+        <div class="plan-name">Annual</div>
+        <div class="plan-price"><sub>₹</sub>499</div>
+        <div class="plan-period">per year</div>
+        <ul class="plan-features">
+          <li>1 year access</li>
+          <li>All features included</li>
+          <li>1 machine only</li>
+          <li>Renewal reminder</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ORDER FORM -->
+    <div class="form-wrap">
+      <div class="form-card">
+        <div class="form-heading">
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="#1D9E75"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+            />
+          </svg>
+          Place Your Order via WhatsApp
+        </div>
+
+        <div class="wa-number-box">
+          <label>&#128222; WhatsApp Business Number (your number)</label>
+          <input
+            id="waNumber"
+            value="+91 77951 63921"
+            placeholder="+91 XXXXX XXXXX"
+            title="Change this to your WhatsApp number"
+          />
+        </div>
+
+        <div class="selected-plan-pill" id="selectedPill">
+          <span id="pillPlan">No plan selected</span>
+          <span id="pillPrice"></span>
+        </div>
+
+        <div class="ig">
+          <label>Full Name <span class="required">*</span></label>
+          <input
+            id="custName"
+            placeholder="Enter your full name"
+            oninput="updateBtn()"
+          />
+        </div>
+        <div class="ig">
+          <label>WhatsApp / Phone Number <span class="required">*</span></label>
+          <input
+            id="custPhone"
+            placeholder="+91 XXXXX XXXXX"
+            oninput="updateBtn()"
+          />
+        </div>
+        <div class="ig">
+          <label>City &amp; State</label>
+          <input id="custCity" placeholder="e.g. Nagpur, Maharashtra" />
+        </div>
+        <div class="ig">
+          <label>Type of Business</label>
+          <select id="custBiz">
+            <option value="">Select your business type</option>
+            <option>Retail Shop / Kirana Store</option>
+            <option>Medical Store / Pharmacy</option>
+            <option>Garment / Textile Shop</option>
+            <option>Electronics Shop</option>
+            <option>Freelancer / Consultant</option>
+            <option>Manufacturer / Factory</option>
+            <option>Trader / Wholesaler</option>
+            <option>Restaurant / Food Business</option>
+            <option>Hardware / Building Materials</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="ig">
+          <label>Plan <span class="required">*</span></label>
+          <select id="planDrop" onchange="selectFromDrop(this)">
+            <option value="">-- Select a plan --</option>
+            <option value="Trial — 30 Days|FREE">Trial — FREE (30 days)</option>
+            <option value="Lifetime License|₹999 one-time">
+              Lifetime — ₹999 (Best Value)
+            </option>
+            <option value="Annual License|₹499 per year">
+              Annual — ₹499/year
+            </option>
+          </select>
+        </div>
+        <div class="ig">
+          <label>Any Questions / Message</label>
+          <textarea
+            id="custMsg"
+            placeholder="Any questions? Type here..."
+          ></textarea>
+        </div>
+
+        <div class="divider"></div>
+
+        <button class="wa-btn" id="waBtn" onclick="previewOrder()" disabled>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+            />
+            <path
+              d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.122 1.526 5.863L.057 23.57a.75.75 0 0 0 .92.918l5.803-1.486A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.943 0-3.77-.502-5.35-1.38l-.383-.22-3.973 1.018 1.04-3.875-.245-.398A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"
+            />
+          </svg>
+          Preview &amp; Send Order on WhatsApp
+        </button>
+        <div class="note">
+          Clicking above shows a preview of your order message.<br />
+          We reply within minutes with payment &amp; download details.
+        </div>
+      </div>
+    </div>
+
+    <!-- PREVIEW MODAL -->
+    <div class="preview-overlay" id="previewOverlay">
+      <div class="preview-box">
+        <h3>&#128241; Your WhatsApp Message Preview</h3>
+        <div class="preview-msg" id="previewMsg"></div>
+        <div class="preview-actions">
+          <button class="btn-cancel" onclick="closePreview()">Edit</button>
+          <button class="btn-send" onclick="sendNow()">
+            Send on WhatsApp &#10148;
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      &copy; 2024 Damalone — where art meets innovation &nbsp;|&nbsp;
+      <a href="#">Privacy Policy</a> &nbsp;|&nbsp; All prices in Indian Rupees
+      (INR)
+    </footer>
+
+    <script>
+      let selPlan = "",
+        selPrice = "",
+        waUrl = "";
+
+      function selectPlan(el, plan, price) {
+        document
+          .querySelectorAll(".plan")
+          .forEach((p) => p.classList.remove("selected"));
+        el.classList.add("selected");
+        selPlan = plan;
+        selPrice = price;
+        showPill(plan, price);
+        syncDrop(plan);
+        updateBtn();
+      }
+
+      function selectFromDrop(sel) {
+        if (!sel.value) return;
+        const [plan, price] = sel.value.split("|");
+        selPlan = plan;
+        selPrice = price;
+        document.querySelectorAll(".plan").forEach((p) => {
+          p.classList.toggle("selected", p.dataset.plan === plan);
+        });
+        showPill(plan, price);
+        updateBtn();
+      }
+
+      function syncDrop(plan) {
+        const drop = document.getElementById("planDrop");
+        for (let o of drop.options) {
+          if (o.value.startsWith(plan)) {
+            drop.value = o.value;
+            return;
+          }
+        }
+      }
+
+      function showPill(plan, price) {
+        const pill = document.getElementById("selectedPill");
+        pill.classList.add("show");
+        document.getElementById("pillPlan").textContent = plan;
+        document.getElementById("pillPrice").textContent = price;
+      }
+
+      function updateBtn() {
+        const name = document.getElementById("custName").value.trim();
+        const phone = document.getElementById("custPhone").value.trim();
+        document.getElementById("waBtn").disabled = !(name && phone && selPlan);
+      }
+
+      function buildMessage() {
+        const name = document.getElementById("custName").value.trim();
+        const phone = document.getElementById("custPhone").value.trim();
+        const city = document.getElementById("custCity").value.trim();
+        const biz = document.getElementById("custBiz").value;
+        const msg = document.getElementById("custMsg").value.trim();
+        return `Hello! I want to order GST Invoice Pro.
+
+*Order Details:*
+👤 Name: ${name}
+📱 Phone: ${phone}${city ? "\n📍 City: " + city : ""}${biz ? "\n🏪 Business: " + biz : ""}
+📦 Plan: ${selPlan}
+💰 Price: ${selPrice}${msg ? "\n\n💬 Message: " + msg : ""}
+
+Please share payment details. Thank you!`;
+      }
+
+      function previewOrder() {
+        const waRaw = document
+          .getElementById("waNumber")
+          .value.replace(/\D/g, "");
+        const text = buildMessage();
+        waUrl = `https://wa.me/${waRaw}?text=${encodeURIComponent(text)}`;
+        document.getElementById("previewMsg").textContent = text;
+        document.getElementById("previewOverlay").classList.add("open");
+      }
+
+      function closePreview() {
+        document.getElementById("previewOverlay").classList.remove("open");
+      }
+
+      function sendNow() {
+        window.open(waUrl, "_blank");
+        closePreview();
+      }
+
+      document
+        .getElementById("previewOverlay")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closePreview();
+        });
+    </script>
+  </body>
+</html>
