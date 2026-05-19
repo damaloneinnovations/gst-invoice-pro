@@ -473,26 +473,6 @@
     <div class="section-title">Choose Your Plan</div>
     <div class="plans">
       <div
-        class="plan"
-        onclick="
-          selectPlan(this, 'Trial — 30 Days', 'FREE', '30-day free trial')
-        "
-        data-plan="Trial — 30 Days"
-        data-price="FREE"
-      >
-        <div class="check-mark">✓</div>
-        <div class="plan-icon">&#128198;</div>
-        <div class="plan-name">Trial</div>
-        <div class="plan-price">FREE</div>
-        <div class="plan-period">30 days access</div>
-        <ul class="plan-features">
-          <li>All features included</li>
-          <li>1 machine only</li>
-          <li>No credit card needed</li>
-        </ul>
-      </div>
-
-      <div
         class="plan popular"
         onclick="
           selectPlan(
@@ -617,7 +597,6 @@
           <label>Plan <span class="required">*</span></label>
           <select id="planDrop" onchange="selectFromDrop(this)">
             <option value="">-- Select a plan --</option>
-            <option value="Trial — 30 Days|FREE">Trial — FREE (30 days)</option>
             <option value="Lifetime License|₹999 one-time">
               Lifetime — ₹999 (Best Value)
             </option>
